@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Invitación</title>
+    <style>
+        body { margin: 0; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #fdf5f5; text-align: center; }
+        #portada { cursor: pointer; padding: 20px; }
+        .sobre { font-size: 80px; transition: transform 0.3s; }
+        .sobre:hover { transform: scale(1.1); }
+        #contenido { display: none; } /* Oculto hasta que den clic */
+        button { background: #d4a373; color: white; border: none; padding: 15px 30px; border-radius: 25px; font-size: 18px; cursor: pointer; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="portada" onclick="abrirInvitacion()">
+        <div class="sobre">✉️</div>
+        <h2>Tienes una invitación especial</h2>
+        <p>Haz clic en el sobre para abrirla</p>
+    </div>
+
+    <div id="contenido">
+        <h1>¡Bienvenidos!</h1>
+        <p>Disfruta de la música mientras ves los detalles.</p>
+        <a href="TU_LINK_DE_CANVA_AQUI"><button>Ver detalles del evento</button></a>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="TU_LINK_DE_MUSICA_AQUI.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function abrirInvitacion() {
+            // 1. Reproduce la música
+            var audio = document.getElementById("musica");
+            audio.play();
+            
+            // 2. Cambia la vista
+            document.getElementById("portada").style.display = "none";
+            document.getElementById("contenido").style.display = "block";
+        }
+    </script>
+</body>
+</html>
